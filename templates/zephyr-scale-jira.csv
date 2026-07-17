@@ -1,0 +1,7 @@
+Name,Objective,Precondition,Priority,Status,Folder,Labels,Test Script (Step-by-Step) - Step,Test Script (Step-by-Step) - Test Data,Test Script (Step-by-Step) - Expected Result
+Valid user logs in with correct credentials,Verify an active user can sign in and reach the dashboard (BRD-3.1),User qa@example.com exists and is active,High,Draft,/Authentication,positive;BRD-3.1,Open the login page,,Login form is displayed with email and password fields
+,,,,,,,Enter the email address,qa@example.com,Email is accepted with no inline error
+,,,,,,,Enter the password and click Sign in,valid password,Redirected to /dashboard within 2s; header shows the user's name; session cookie sid is set with HttpOnly
+Account locks after five consecutive failed attempts,Verify lockout triggers on the 5th failure and blocks a subsequent valid login (BRD-3.4),User qa@example.com exists; failed-attempt counter is 0,High,Draft,/Authentication,negative;BRD-3.4,Open the login page,,Login form is displayed
+,,,,,,,Submit an incorrect password five times,wrong-password,"After the 5th attempt the account locks; error reads ""Account locked. Try again in 15 minutes."""
+,,,,,,,Submit the correct password,valid password,Login is still rejected; the same lockout error is shown

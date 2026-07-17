@@ -1,0 +1,7 @@
+TCID,Test Type,Summary,Priority,Labels,Precondition,Action,Data,Expected Result
+AUTH-POS-001,Manual,Valid user logs in with correct credentials,High,positive BRD-3.1,User qa@example.com exists and is active,Open the login page,,Login form is displayed with email and password fields
+AUTH-POS-001,Manual,Valid user logs in with correct credentials,High,positive BRD-3.1,,Enter the email address,qa@example.com,Email is accepted with no inline error
+AUTH-POS-001,Manual,Valid user logs in with correct credentials,High,positive BRD-3.1,,Enter the password and click Sign in,valid password,Redirected to /dashboard within 2s; header shows the user's name; session cookie sid is set with HttpOnly
+AUTH-NEG-004,Manual,Account locks after five consecutive failed attempts,High,negative BRD-3.4,User qa@example.com exists; failed-attempt counter is 0,Open the login page,,Login form is displayed
+AUTH-NEG-004,Manual,Account locks after five consecutive failed attempts,High,negative BRD-3.4,,Submit an incorrect password five times,wrong-password,"After the 5th attempt the account locks; error reads ""Account locked. Try again in 15 minutes."""
+AUTH-NEG-004,Manual,Account locks after five consecutive failed attempts,High,negative BRD-3.4,,Submit the correct password,valid password,Login is still rejected; the same lockout error is shown

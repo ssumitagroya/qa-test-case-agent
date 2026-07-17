@@ -1,0 +1,11 @@
+Title,Section,Type,Priority,References,Preconditions,Steps,Expected Result
+Valid user logs in with correct credentials,Authentication,Functional,High,BRD-3.1,User qa@example.com exists and is active,"1. Open the login page
+2. Enter qa@example.com
+3. Enter a valid password
+4. Click Sign in","Redirected to /dashboard within 2s; header shows the user's name; session cookie sid is set with HttpOnly"
+Account locks after five consecutive failed attempts,Authentication,Functional,High,BRD-3.4,User qa@example.com exists; failed-attempt counter is 0,"1. Open the login page
+2. Submit an incorrect password five times
+3. Submit the correct password","After the 5th attempt the account locks; error reads ""Account locked. Try again in 15 minutes.""; the subsequent correct-password attempt is still rejected"
+Email field rejects a malformed address,Authentication,Functional,Medium,BRD-3.2,None,"1. Open the login page
+2. Enter not-an-email in the email field
+3. Move focus out of the field","Inline error ""Enter a valid email address"" is shown; the Sign in button stays disabled"
